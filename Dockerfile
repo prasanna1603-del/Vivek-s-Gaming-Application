@@ -1,11 +1,11 @@
-FROM adoptopenjdk/openjdk11
-    
-EXPOSE 8080
- 
-ENV APP_HOME /usr/src/app
+FROM eclipse-temurin:11-jre-jammy
 
-COPY target/*.jar $APP_HOME/app.jar
+ENV APP_HOME=/usr/src/app
 
 WORKDIR $APP_HOME
+
+COPY target/*.jar app.jar
+
+EXPOSE 8080
 
 CMD ["java", "-jar", "app.jar"]
